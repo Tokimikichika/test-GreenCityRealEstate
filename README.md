@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Yokai Monitoring Dashboard
 
-## Getting Started
+SPA для мониторинга аномалий (духов) в реальном времени.
 
-First, run the development server:
+## Технологии
+
+- **Next.js 16** (App Router)
+- **React 19**
+- **TypeScript**
+- **TanStack Query** (state management & async)
+- **Zod** (валидация)
+- **SCSS Modules** (стилизация)
+- **Feature Sliced Design** (архитектура)
+
+## Функциональность
+
+- ✅ Список духов с карточками
+- ✅ Фильтрация по статусу (Активен/Пойман)
+- ✅ Кнопка Capture с Optimistic Update
+- ✅ Обработка ошибок (30% вероятность) с откатом
+- ✅ Real-time обновления через Server-Sent Events (SSE)
+- ✅ Автоматическое изменение уровня угрозы каждые 5 секунд
+
+## Запуск
+
+### Локальная разработка
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Приложение будет доступно на http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Docker
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+docker-compose up
+```
 
-## Learn More
+Или с пересборкой:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+docker-compose up --build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## API Endpoints
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `GET /api/yokai` - Получить список духов
+- `POST /api/yokai/[id]/capture` - Поймать духа (30% вероятность ошибки)
+- `GET /api/yokai/stream` - SSE поток для real-time обновлений
 
-## Deploy on Vercel
+## Особенности реализации
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Optimistic Update
+При клике на Capture интерфейс мгновенно обновляется, а затем отправляется запрос. При ошибке происходит откат.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Real-time обновления
+Используется Server-Sent Events для обновления уровня угрозы духов каждые 5 секунд без перезагрузки страницы.
+
+### Валидация
+Все входящие данные валидируются через Zod схемы.
